@@ -1,0 +1,33 @@
+Backend Listening on http://localhost:5000
+Fetch profile error: PrismaClientKnownRequestError: 
+Invalid `prisma.users.findUnique()` invocation:
+
+
+Can't reach database server at `localhost:3030`
+
+Please make sure your database server is running at `localhost:3030`.
+    at ei.handleRequestError (C:\xampp\htdocs\lms\backend\node_modules\@prisma\client\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\xampp\htdocs\lms\backend\node_modules\@prisma\client\runtime\library.js:121:6593)
+    at ei.request (C:\xampp\htdocs\lms\backend\node_modules\@prisma\client\runtime\library.js:121:6300)
+    at async a (C:\xampp\htdocs\lms\backend\node_modules\@prisma\client\runtime\library.js:130:9551)
+    at async me (C:\xampp\htdocs\lms\backend\controllers\authController.js:135:22) {
+  code: 'P1001',
+  meta: { modelName: 'users', database_location: 'localhost:3030' },
+  clientVersion: '6.19.3'
+}
+Fetch profile error: PrismaClientKnownRequestError: 
+Invalid `prisma.users.findUnique()` invocation:
+
+
+Can't reach database server at `localhost:3030`
+
+Please make sure your database server is running at `localhost:3030`.
+    at ei.handleRequestError (C:\xampp\htdocs\lms\backend\node_modules\@prisma\client\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\xampp\htdocs\lms\backend\node_modules\@prisma\client\runtime\library.js:121:6593)
+    at ei.request (C:\xampp\htdocs\lms\backend\node_modules\@prisma\client\runtime\library.js:121:6300)
+    at async a (C:\xampp\htdocs\lms\backend\node_modules\@prisma\client\runtime\library.js:130:9551)
+    at async me (C:\xampp\htdocs\lms\backend\controllers\authController.js:135:22) {
+  code: 'P1001',
+  meta: { modelName: 'users', database_location: 'localhost:3030' },
+  clientVersion: '6.19.3'
+}

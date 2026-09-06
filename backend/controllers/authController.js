@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const prisma = require("../config/prisma");
+const { serializeUser } = require("../utils/serialize");
 
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "1d";
 
@@ -65,12 +66,7 @@ const register = async (req, res) => {
 
         res.status(201).json({
             message: "Registration successful",
-            user: {
-                ...user,
-                id: user.id.toString(),
-                role_id: user.role_id.toString(),
-                role: user.roles?.name
-            }
+            user: serializeUser(user)
         });
     } catch (error) {
         console.error("Registration error:", error);
@@ -115,13 +111,7 @@ const login = async (req, res) => {
         res.json({
             message: "Login successful",
             token,
-            user: {
-                id: user.id.toString(),
-                first_name: user.first_name,
-                last_name: user.last_name,
-                email: user.email,
-                role: user.roles?.name
-            }
+            user: serializeUser(user)
         });
     } catch (error) {
         console.error("Login error:", error);
@@ -142,12 +132,7 @@ const me = async (req, res) => {
         }
 
         res.json({
-            user: {
-                ...user,
-                id: user.id.toString(),
-                role_id: user.role_id.toString(),
-                role: user.roles?.name
-            }
+            user: serializeUser(user)
         });
     } catch (error) {
         console.error("Fetch profile error:", error);
