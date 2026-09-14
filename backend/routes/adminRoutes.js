@@ -28,6 +28,8 @@ const {
     createEnrollment,
     updateEnrollment
 } = require("../controllers/adminEnrollmentController");
+const { listProgramGraduation, approveGraduation } = require("../controllers/adminGraduationController");
+const { listAllAnnouncements } = require("../controllers/adminAnnouncementController");
 const { authenticateToken, requireRole } = require("../middlewares/authMiddleware");
 
 const router = express.Router();
@@ -71,5 +73,11 @@ router.get("/enrollments", listEnrollments);
 router.post("/enrollments", createEnrollment);
 router.get("/enrollments/:id", getEnrollment);
 router.patch("/enrollments/:id", updateEnrollment);
+
+// Graduation — see utils/graduation.js for how completion is computed.
+router.get("/programs/:id/graduation", listProgramGraduation);
+router.post("/graduation/:userId/:programId/approve", approveGraduation);
+
+router.get("/announcements", listAllAnnouncements);
 
 module.exports = router;
